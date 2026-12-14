@@ -4,9 +4,9 @@ Reset buttons that give a Windows laptop a fresh copy of one or every training s
 
 | File | Desktop shortcut | Resets |
 |---|---|---|
-| `reset1.cmd` | **Reset ASR session 1** | `asr-session-1` |
-| `reset2.cmd` | **Reset ASR session 2** | `asr-session-2` |
-| `resetall.cmd` | **Reset ASR all sessions** | every session |
+| `reset1.cmd` | **Reset session 1** | `asr-session-1` |
+| `reset2.cmd` | **Reset session 2** | `asr-session-2` |
+| `resetall.cmd` | **Reset all sessions** | every session |
 | `reset.cmd` | (none) | asks: `1`, `2` or `A` for all of them |
 
 Each button:

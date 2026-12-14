@@ -46,12 +46,12 @@ $script:Sessions = @(
 $script:ProcessesToStop = @('node', 'bun', 'python', 'uv', 'Code')
 # The reset buttons on the desktop: shortcut name and the file next to this script it starts.
 $script:Shortcuts = @(
-    @{ Name = 'Reset ASR session 1'; Target = 'reset1.cmd'; Description = 'Removes asr-session-1, clones it again and sets it up' },
-    @{ Name = 'Reset ASR session 2'; Target = 'reset2.cmd'; Description = 'Removes asr-session-2, clones it again and sets it up' },
-    @{ Name = 'Reset ASR all sessions'; Target = 'resetall.cmd'; Description = 'Removes every training session, clones them again and sets them up' }
+    @{ Name = 'Reset session 1'; Target = 'reset1.cmd'; Description = 'Removes asr-session-1, clones it again and sets it up' },
+    @{ Name = 'Reset session 2'; Target = 'reset2.cmd'; Description = 'Removes asr-session-2, clones it again and sets it up' },
+    @{ Name = 'Reset all sessions'; Target = 'resetall.cmd'; Description = 'Removes every training session, clones them again and sets them up' }
 )
-# The single shortcut of an earlier version, which the three above replace.
-$script:OldShortcutName = 'Reset ASR training'
+# Shortcuts of earlier versions, which the three above replace.
+$script:OldShortcutNames = @('Reset ASR training', 'Reset ASR session 1', 'Reset ASR session 2', 'Reset ASR all sessions')
 $script:FallbackTrainingFolder = 'C:\training'
 # The size of the reset window, in characters.
 $script:WindowWidth = 100
@@ -152,14 +152,16 @@ function Resolve-TrainingFolder {
 }
 
 # A double-click on a desktop shortcut is a reset button. Creates the shortcuts that are missing,
-# brings older ones up to date and removes the single shortcut of an earlier version. A shortcut
+# brings older ones up to date and removes the shortcuts of earlier versions. A shortcut
 # starts its .cmd in the classic console (conhost.exe) instead of Windows Terminal, because only
 # that window can be made smaller.
 function Install-DesktopShortcuts {
     if (-not $script:IsFullLanguage) { return }
     try {
         $desktopFolder = Get-DesktopFolder
-        Remove-Item -LiteralPath (Join-Path $desktopFolder "$script:OldShortcutName.lnk") -Force -ErrorAction SilentlyContinue
+        foreach ($oldShortcutName in $script:OldShortcutNames) {
+            Remove-Item -LiteralPath (Join-Path $desktopFolder "$oldShortcutName.lnk") -Force -ErrorAction SilentlyContinue
+        }
         $consoleHost = Join-Path $env:SystemRoot 'System32\conhost.exe'
         $shell = New-Object -ComObject WScript.Shell
         foreach ($shortcutDefinition in $script:Shortcuts) {
